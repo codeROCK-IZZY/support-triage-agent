@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "support-triage-agent"
+version = "1.0.0"
+description = "LangGraph support-ticket triage: PII redaction, calibrated intent classification, help-centre retrieval and an auto-reply policy that knows when to hand over to a person."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = ["langgraph>=1.3", "langchain-core>=1.9", "langchain-anthropic>=1.9", "scikit-learn>=1.10", "numpy>=2", "pydantic>=2.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.17", "mypy>=2.0"]
+
+[project.scripts]
+triage = "triage.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -W ignore::UserWarning"
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT"]
+ignore = ["PT018", "E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/triage/dataset.py" = ["E501"]  # data
+"src/triage/cli.py" = ["E501"]  # report templates
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+ignore_missing_imports = true
